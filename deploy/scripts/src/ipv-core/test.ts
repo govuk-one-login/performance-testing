@@ -437,7 +437,7 @@ const profiles: ProfileList = {
     ...createI4PeakTestSignInScenario('idReuse', 407, 6, 186, 35)
   },
   perf006Iteration11SpikeTest: {
-    ...createSpikeTestSignUpScenario('identity', 130, 42, 1301),
+    ...createSpikeTestSignUpScenario('identity', 1300, 42, 1301),
     ...createSpikeTestSignInScenario('idReuse', 1221, 6, 556, 745)
   }
 }

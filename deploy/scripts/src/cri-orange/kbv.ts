@@ -118,6 +118,9 @@ const profiles: ProfileList = {
   },
   perf006Iteration11PeakTest: {
     ...createI4PeakTestSignUpScenario('kbv', 22, 12, 23)
+  },
+  perf006Iteration11SpikeTest: {
+    ...createSpikeTestSignUpScenario('kbv', 130, 12, 131)
   }
 }
 

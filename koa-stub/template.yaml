@@ -41,10 +41,6 @@ Conditions:
 Globals:
   Function:
     AutoPublishAlias: live
-    CodeSigningConfigArn: !If
-      - UseCodeSigning
-      - !Ref CodeSigningConfigArn
-      - !Ref AWS::NoValue
     Timeout: 30
     PermissionsBoundary: !If
       - UsePermissionsBoundary
@@ -97,6 +93,10 @@ Resources:
     #checkov:skip=CKV_AWS_116:Lambda configured sync behind API Gatewya, no DLQ needed.
     #checkov:skip=CKV_AWS_117:Lambda not processing sensitive data, wanting to avoid network congestion so using AWS networking layer.s
     Properties:
+      CodeSigningConfigArn: !If
+      - UseCodeSigning
+      - !Ref CodeSigningConfigArn
+      - !Ref AWS::NoValue
       CodeUri: src/
       Handler: serverless.handler
       Runtime: nodejs24.x

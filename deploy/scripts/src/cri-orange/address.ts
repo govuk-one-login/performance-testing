@@ -250,6 +250,11 @@ const profiles: ProfileList = {
     ...createI4PeakTestSignUpScenario('address', 100, 15, 101, 18),
     ...createI4PeakTestSignUpScenario('addressME', 118, 15, 119),
     ...createI4PeakTestSignUpScenario('internationalAddress', 2, 12, 3, 116)
+  },
+  perf006Iteration11SpikeTest: {
+    ...createSpikeTestSignUpScenario('address', 100, 15, 101, 1087),
+    ...createSpikeTestSignUpScenario('addressME', 1187, 15, 1188),
+    ...createSpikeTestSignUpScenario('internationalAddress', 13, 12, 14, 1174)
   }
 }
 

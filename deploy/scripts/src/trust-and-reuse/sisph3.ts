@@ -48,7 +48,7 @@ if (!validEnvironments.includes(environment))
   throw new Error(`Environment '${environment}' not in [${validEnvironments.toString()}]`)
 
 const env = {
-  orchStubEndPoint: getEnv(`IDENTITY_SIS_${environment}_ORCH_REUSE_STUB_URL`),
+  orchStubEndPoint: getEnv(`IDENTITY_SIS_${environment}_ORCH_STUB_URL`),
   auth_server_public_base_url: getEnv(`IDENTITY_SIS_${environment}_AUTHSERVER_PUBLIC_BASE_URL`),
   auth_server_private_base_url: getEnv(`IDENTITY_SIS_${environment}_AUTHSERVER_PRIVATE_BASE_URL`)
 }

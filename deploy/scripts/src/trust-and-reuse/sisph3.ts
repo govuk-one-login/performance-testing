@@ -78,7 +78,7 @@ function DataFormFields(createidentity: string | number): Record<string | number
     auth_server_public_base_url: env.auth_server_public_base_url,
     auth_server_private_base_url: env.auth_server_private_base_url,
     createidentity,
-    sub: `urn:uuid: ${uuidv4()}`,
+    sub: `urn:uuid:${uuidv4()}`,
     govuk_signin_journey_id: uuidv4(),
     response_type: 'code',
     redirect_uri: env.orchStubEndPoint,

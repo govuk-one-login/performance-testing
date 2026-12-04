@@ -113,6 +113,9 @@ const profiles: ProfileList = {
   },
   perf006Iteration10SpikeTest: {
     ...createSpikeTestSignUpScenario('ninoCheck', 10, 6, 11)
+  },
+  perf006Iteration11SpikeTest: {
+    ...createSpikeTestSignUpScenario('ninoCheck', 13, 6, 14)
   }
 }
 

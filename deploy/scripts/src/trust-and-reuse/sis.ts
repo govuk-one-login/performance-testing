@@ -60,15 +60,16 @@ const groupMap = {
     'B01_SISIDProve_01_LaunchOrchestratorStub',
     'B01_SISIDProve_02_ContinueOnOrchStub',
     'B01_SISIDProve_02_ContinueOnOrchStub::01_OrchStub',
-    'B01_SISIDProve_02_ContinueOnOrchStub::02_ConfirmDetails_SISCall'
+    'B01_SISIDProve_02_ContinueOnOrchStub::02_Authorize_SISCall',
+    'B01_SISIDProve_02_ContinueOnOrchStub::03_OrchStub'
   ],
   sisIDreuse: [
     'B02_SISIDReuse_01_LaunchOrchestratorStub',
     'B02_SISIDReuse_02_ContinueOrchStub',
     'B02_SISIDReuse_02_ContinueOrchStub::01_OrchStub',
-    'B02_SISIDReuse_02_ContinueOrchStub::02_ConfirmDetails_SISCall',
+    'B02_SISIDReuse_02_ContinueOrchStub::02_Authorize_SISCall',
     'B02_SISIDReuse_03_ConfirmDetails',
-    'B02_SISIDReuse_03_ConfirmDetails::01_ConfirmDetails_SISCall',
+    'B02_SISIDReuse_03_ConfirmDetails::01_Continue_SISCall',
     'B02_SISIDReuse_03_ConfirmDetails::02_OrchStub'
   ],
   useridentity: [
@@ -112,7 +113,7 @@ const keys = {
   useridentity: JSON.parse(getEnv(`IDENTITY_SIS_${environment}_USERIDENTITY_PRIVATEKEY`)) as JsonWebKey
 }
 
-function DataFormFields(createidentity: string | number): Record<string | number, string | number> {
+function DataFormFields(createidentity: string | number): Record<string, string | number> {
   return {
     auth_server_public_base_url: env.auth_server_public_base_url,
     auth_server_private_base_url: env.auth_server_private_base_url,
@@ -153,18 +154,26 @@ export function sisIDproving(): void {
         res.submitForm({
           fields: DataFormFields('false') as Record<string, string>,
           submitSelector: '[type="submit"]',
-          params: { redirects: 1 }
+          params: { redirects: 0 }
         }),
       {
         isStatusCode302,
-        ...redirectLocationValidation(`${env.auth_server_public_base_url}/confirm-details`)
+        ...redirectLocationValidation(`${env.auth_server_public_base_url}/oauth2/authorize?`)
       }
     )
 
-    // 02_ConfirmDetails_SISCall
-    res = timeGroup(groups[3].split('::')[1], () => http.get(res.headers.Location), {
+    // 02_Authorize_SISCall
+    res = timeGroup(groups[3].split('::')[1], () => http.get(res.headers.Location, { redirects: 2 }), {
+      isStatusCode302,
+      ...redirectLocationValidation(
+        `${env.orchStubEndPoint}/?error=access_denied&error_description=record_unavailable&state=sample-state`
+      )
+    })
+
+    // 03_OrchStub
+    res = timeGroup(groups[4].split('::')[1], () => http.get(res.headers.Location, { redirects: 0 }), {
       isStatusCode200,
-      validateFinalUrl: r => r.url.includes('record_unavailable')
+      ...pageContentCheck('access_denied')
     })
   })
 
@@ -192,38 +201,37 @@ export function sisIDreuse(): void {
         res.submitForm({
           fields: DataFormFields('true') as Record<string, string>,
           submitSelector: '[type="submit"]',
-          params: { redirects: 1 }
+          params: { redirects: 0 }
         }),
       {
         isStatusCode302,
-        ...redirectLocationValidation(`${env.auth_server_public_base_url}/confirm-details`)
+        ...redirectLocationValidation(`${env.auth_server_public_base_url}/oauth2/authorize?`)
       }
     )
-    // 02_ConfirmDetails_SISCall
+    // 02_Authorize_SISCall
     res = timeGroup(groups[3].split('::')[1], () => http.get(res.headers.Location), {
       isStatusCode200,
       ...pageContentCheck('Confirm your details')
     })
-    return res
   })
 
-  // B02_SISIDReuse_03_ConfirmDetails
-
+  //B02_SISIDReuse_03_ConfirmDetails
   timeGroup(groups[4], () => {
-    // 01_ConfirmDetails_SISCall
+    // 01_ConfirmDetails_Continue_SISCall
     res = timeGroup(
       groups[5].split('::')[1],
       () =>
         res.submitForm({
           fields: { action: 'Continue' },
-          params: { redirects: 0 }
+          params: { redirects: 1 }
         }),
       {
         isStatusCode302,
-        ...redirectLocationValidation(`${env.auth_server_public_base_url}/oauth2/callback`)
+        ...redirectLocationValidation(`${env.orchStubEndPoint}/?code`)
       }
     )
-    // 03_OrchStub
+
+    // 02_OrchStub
     res = timeGroup(groups[6].split('::')[1], () => http.get(res.headers.Location), {
       isStatusCode200,
       ...pageContentCheck('Retrieved user identity')

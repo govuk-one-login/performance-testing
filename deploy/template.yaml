@@ -600,7 +600,7 @@ Resources:
               IDENTITY_SIS_BUILD_EVCSSTUB_URL: "/perfTest/identity/sis/build/evcsStub/url"
               IDENTITY_SIS_IDENTITY_APIKEY: "/perfTest/identity/sis/identity/apiKey"
               IDENTITY_SIS_IDENTITY_KID: "/perfTest/identity/sis/identity/kid"
-              IDENTITY_SIS_IDENTITY_BUILD_PRIVATEKEY: "/perfTest/identity/sis/identity/privateKey"
+              IDENTITY_SIS_IDENTITY_PRIVATEKEY: "/perfTest/identity/sis/build/identity/privateKey"
               IDENTITY_SIS_IDENTITY_URL: "/perfTest/identity/sis/identity/url"
               IDENTITY_SIS_BUILD_MOCKTOKEN_URL: "/perfTest/identity/sis/build/mockToken/url"
               IDENTITY_SIS_BUILD_USERIDENTITY_APIKEY: "/perfTest/identity/sis/build/userIdentity/apiKey"

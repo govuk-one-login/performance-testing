@@ -96,12 +96,12 @@ if (!validEnvironments.includes(environment))
   throw new Error(`Environment '${environment}' not in [${validEnvironments.toString()}]`)
 
 const env = {
-  evcsStubApiKey: getEnv('IDENTITY_SIS_EVCSSTUB_APIKEY'),
-  evcsStubUrl: getEnv('IDENTITY_SIS_EVCSSTUB_URL'),
-  mockTokenUrl: getEnv('IDENTITY_SIS_MOCKTOKEN_URL'),
-  userIdentityUrl: getEnv('IDENTITY_SIS_USERIDENTITY_URL'),
-  userIdentityApiKey: getEnv('IDENTITY_SIS_USERIDENTITY_APIKEY'),
-  userIdentityKid: getEnv('IDENTITY_SIS_USERIDENTITY_KID'),
+  evcsStubApiKey: getEnv(`IDENTITY_SIS_${environment}_EVCSSTUB_APIKEY`),
+  evcsStubUrl: getEnv(`IDENTITY_SIS_${environment}_EVCSSTUB_URL`),
+  mockTokenUrl: getEnv(`IDENTITY_SIS_${environment}_MOCKTOKEN_URL`),
+  userIdentityUrl: getEnv(`IDENTITY_SIS_${environment}_USERIDENTITY_URL`),
+  userIdentityApiKey: getEnv(`IDENTITY_SIS_${environment}_USERIDENTITY_APIKEY`),
+  userIdentityKid: getEnv(`IDENTITY_SIS_${environment}_USERIDENTITY_KID`),
   orchStubEndPoint: getEnv(`IDENTITY_SIS_${environment}_ORCH_STUB_URL`),
   auth_server_public_base_url: getEnv(`IDENTITY_SIS_${environment}_ENV_URL`),
   auth_server_private_base_url: getEnv(`IDENTITY_SIS_${environment}_ENV_PRIVATE_URL`),
@@ -109,7 +109,7 @@ const env = {
 }
 
 const keys = {
-  useridentity: JSON.parse(getEnv('IDENTITY_SIS_USERIDENTITY_PRIVATEKEY')) as JsonWebKey
+  useridentity: JSON.parse(getEnv(`IDENTITY_SIS_${environment}_USERIDENTITY_PRIVATEKEY`)) as JsonWebKey
 }
 
 function DataFormFields(createidentity: string | number): Record<string | number, string | number> {

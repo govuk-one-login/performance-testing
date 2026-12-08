@@ -6,7 +6,8 @@ import {
   LoadProfile,
   createI4PeakTestSignInScenario,
   createI3SpikeSignInScenario,
-  createStressTestSignInScenario
+  createStressTestSignInScenario,
+  createI4PeakTestSignUpScenario
 } from '../common/utils/config/load-profiles'
 import http, { type Response } from 'k6/http'
 
@@ -51,6 +52,10 @@ const profiles: ProfileList = {
   },
   perf006Iteration10PeakTest: {
     ...createI4PeakTestSignInScenario('useridentity', 267, 15, 122)
+  },
+  perf006Iteration11PeakTest: {
+    ...createI4PeakTestSignUpScenario('sisIDproving', 220, 6, 221),
+    ...createI4PeakTestSignInScenario('sisIDreuse', 407, 9, 186, 35)
   }
 }
 

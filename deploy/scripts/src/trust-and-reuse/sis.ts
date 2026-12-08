@@ -171,8 +171,9 @@ export function sisIDproving(): void {
     })
 
     // 03_OrchStub
-    res = timeGroup(groups[4].split('::')[1], () => http.get(res.headers.Location, { redirects: 0 }), {
+    res = timeGroup(groups[4].split('::')[1], () => http.get(res.headers.Location), {
       isStatusCode200,
+      validateFinalUrl: r => r.url.includes('record_unavailable'),
       ...pageContentCheck('access_denied')
     })
   })
@@ -215,7 +216,7 @@ export function sisIDreuse(): void {
     })
   })
 
-  //B02_SISIDReuse_03_ConfirmDetails
+  //B03_SISIDReuse_03_ConfirmDetails
   timeGroup(groups[4], () => {
     // 01_ConfirmDetails_Continue_SISCall
     res = timeGroup(

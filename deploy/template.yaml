@@ -606,7 +606,7 @@ Resources:
               IDENTITY_SIS_BUILD_USERIDENTITY_APIKEY: "/perfTest/identity/sis/build/userIdentity/apiKey"
               IDENTITY_SIS_BUILD_USERIDENTITY_KID: "/perfTest/identity/sis/build/userIdentity/kid"
               IDENTITY_SIS_BUILD_USERIDENTITY_PRIVATEKEY: "/perfTest/identity/sis/build/userIdentity/privateKey"
-              IDENTITY_SIS_BUILD_USERIDENTITY_BUILD_URL: "/perfTest/identity/sis/build/userIdentity/url"
+              IDENTITY_SIS_BUILD_USERIDENTITY_URL: "/perfTest/identity/sis/build/userIdentity/url"
               IDENTITY_SIS_BUILD_ORCH_STUB_URL: "/perfTest/identity/sis/build/orchstub/url"
               IDENTITY_SIS_BUILD_ENV_URL: "/perfTest/identity/sis/build/envUrl"
               IDENTITY_SIS_BUILD_ENV_PRIVATE_URL: "/perfTest/identity/sis/build/envPrivateUrl"

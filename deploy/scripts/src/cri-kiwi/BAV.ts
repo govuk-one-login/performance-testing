@@ -83,6 +83,9 @@ const profiles: ProfileList = {
   },
   perf006Iteration10SpikeTest: {
     ...createSpikeTestSignUpScenario('BAV', 10, 24, 11)
+  },
+  perf006Iteration11SpikeTest: {
+    ...createSpikeTestSignUpScenario('BAV', 13, 24, 14)
   }
 }
 

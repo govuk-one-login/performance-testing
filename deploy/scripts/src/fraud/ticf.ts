@@ -51,6 +51,15 @@ const profiles: ProfileList = {
       maxVUs: 1,
       stages: [{ target: 1, duration: '5m' }],
       exec: 'silentLogin'
+    },
+    accountCreation: {
+      executor: 'ramping-arrival-rate',
+      startRate: 1,
+      timeUnit: '1s',
+      preAllocatedVUs: 1,
+      maxVUs: 1,
+      stages: [{ target: 1, duration: '5m' }],
+      exec: 'accountCreation'
     }
   },
   perf006Iteration4PeakTest: {
@@ -96,6 +105,17 @@ const profiles: ProfileList = {
   },
   ticfSIRA2ItersTest: {
     ...createI4PeakTestSignInScenario('ticf', 2, 66, 2)
+  },
+  ticfSIRAAccountCreations: {
+    accountCreation: {
+      executor: 'constant-arrival-rate',
+      rate: 1000,
+      timeUnit: '1m',
+      preAllocatedVUs: 50,
+      maxVUs: 200,
+      duration: '5m',
+      exec: 'silentLogin'
+    }
   }
 }
 
@@ -111,7 +131,8 @@ const groupMap = {
     'B02_SilentLogin_01_SignUpAPICall',
     'B02_SilentLogin_02_SilentSignInAPICall',
     'B02_SilentLogin_03_IdProveAPICall' // pragma: allowlist secret
-  ]
+  ],
+  accountCreation: ['B02_AccountCreation_01_SignUpAPICall']
 } as const
 
 export const options: Options = {
@@ -354,5 +375,17 @@ export function silentLogin(): void {
   sleep(3)
   identityProvingSuccess(groupMap.silentLogin[2], userID, randomIP)
 
+  iterationsCompleted.add(1)
+}
+
+export function accountCreation(): void {
+  const userID = `urn:fdc:gov.uk:2022:${uuidv4()}`
+  const emailID = `perfAccountCreation${uuidv4()}@digital.cabinet-office.gov.uk`
+  const randomIP = generateRandomIP()
+  const randomPhoneNumber = generateRandomPhoneNumber()
+
+  iterationsStarted.add(1)
+
+  signUpSuccess(groupMap.accountCreation[0], userID, emailID, randomIP, randomPhoneNumber)
   iterationsCompleted.add(1)
 }

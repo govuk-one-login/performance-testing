@@ -109,10 +109,10 @@ const profiles: ProfileList = {
   ticfSIRAAccountCreations: {
     accountCreation: {
       executor: 'constant-arrival-rate',
-      rate: 1000,
+      rate: 1500,
       timeUnit: '1m',
-      preAllocatedVUs: 50,
-      maxVUs: 200,
+      preAllocatedVUs: 200,
+      maxVUs: 1000,
       duration: '5m',
       exec: 'accountCreation'
     }

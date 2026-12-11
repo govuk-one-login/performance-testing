@@ -114,7 +114,7 @@ const profiles: ProfileList = {
       preAllocatedVUs: 50,
       maxVUs: 200,
       duration: '5m',
-      exec: 'silentLogin'
+      exec: 'accountCreation'
     }
   }
 }

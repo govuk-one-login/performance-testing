@@ -131,6 +131,10 @@ const profiles: ProfileList = {
   perf006Iteration11PeakTest: {
     ...createI4PeakTestSignUpScenario('FaceToFace', 6, 54, 7),
     ...createI4PeakTestSignUpScenario('CIC', 6, 30, 7)
+  },
+  perf006Iteration11SpikeTest: {
+    ...createSpikeTestSignUpScenario('FaceToFace', 33, 42, 34),
+    ...createSpikeTestSignUpScenario('CIC', 33, 21, 34)
   }
 }
 

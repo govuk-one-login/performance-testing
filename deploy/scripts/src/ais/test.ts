@@ -117,6 +117,10 @@ const profiles: ProfileList = {
   perf006Iteration11PeakTest: {
     ...createI4PeakTestSignInScenario('persistIV', 30, 3, 14, 172),
     ...createI4PeakTestSignInScenario('retrieveIV', 1221, 3, 186)
+  },
+  perf006Iteration11SpikeTest: {
+    ...createSpikeTestSignInScenario('persistIV', 30, 3, 14, 542),
+    ...createSpikeTestSignInScenario('retrieveIV', 3663, 3, 556)
   }
 }
 

@@ -119,8 +119,8 @@ const profiles: ProfileList = {
   dataCreationForReAuthentication: {
     generateReauthenticationTestData: {
       executor: 'per-vu-iterations',
-      vus: 50,
-      iterations: 3000,
+      vus: 250,
+      iterations: 300,
       maxDuration: '180m',
       exec: 'generateReauthenticationTestData'
     }

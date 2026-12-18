@@ -121,7 +121,7 @@ const profiles: ProfileList = {
       executor: 'per-vu-iterations',
       vus: 250,
       iterations: 300,
-      maxDuration: '180m',
+      maxDuration: '120m',
       exec: 'generateReauthenticationTestData'
     }
   },

@@ -119,9 +119,9 @@ const profiles: ProfileList = {
   dataCreationForReAuthentication: {
     generateReauthenticationTestData: {
       executor: 'per-vu-iterations',
-      vus: 250,
-      iterations: 300,
-      maxDuration: '120m',
+      vus: 50,
+      iterations: 3000,
+      maxDuration: '180m',
       exec: 'generateReauthenticationTestData'
     }
   },
@@ -184,6 +184,12 @@ const profiles: ProfileList = {
     ...createI4PeakTestSignInScenario('reauthentication', 11, 27, 111, 100),
     ...createI4PeakTestSignInScenario('walletCredentialIssuance', 38, 39, 18, 193),
     ...createI4PeakTestSignInScenario('accountIntervention', 7, 15, 71, 140)
+  },
+  perf006Iteration11SpikeTest: {
+    ...createSpikeTestSignUpScenario('authentication', 1240, 36, 1241),
+    ...createSpikeTestSignInScenario('reauthentication', 62, 27, 621, 620),
+    ...createSpikeTestSignInScenario('walletCredentialIssuance', 38, 39, 18, 1223),
+    ...createSpikeTestSignInScenario('accountIntervention', 41, 15, 411, 830)
   }
 }
 

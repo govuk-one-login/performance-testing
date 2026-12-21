@@ -62,20 +62,20 @@ const profiles: ProfileList = {
 const loadProfile = selectProfile(profiles)
 const groupMap = {
   sisIDproving: [
-    'B01_SISIDProve_01_LaunchOrchestratorStub',
+    'B01_SISIDProve_01_LaunchOrchestratorstub_StubCall',
     'B01_SISIDProve_02_ContinueOnOrchStub',
-    'B01_SISIDProve_02_ContinueOnOrchStub::01_OrchStub',
+    'B01_SISIDProve_02_ContinueOnOrchStub::01_StubCall',
     'B01_SISIDProve_02_ContinueOnOrchStub::02_Authorize_SISCall',
-    'B01_SISIDProve_02_ContinueOnOrchStub::03_OrchStub'
+    'B01_SISIDProve_02_ContinueOnOrchStub::03_StubCall'
   ],
   sisIDreuse: [
-    'B02_SISIDReuse_01_LaunchOrchestratorStub',
+    'B02_SISIDReuse_01_LaunchOrchestratorstub_StubCall',
     'B02_SISIDReuse_02_ContinueOrchStub',
-    'B02_SISIDReuse_02_ContinueOrchStub::01_OrchStub',
+    'B02_SISIDReuse_02_ContinueOrchStub::01_StubCall',
     'B02_SISIDReuse_02_ContinueOrchStub::02_Authorize_SISCall',
     'B02_SISIDReuse_03_ConfirmDetails',
     'B02_SISIDReuse_03_ConfirmDetails::01_Continue_SISCall',
-    'B02_SISIDReuse_03_ConfirmDetails::02_OrchStub'
+    'B02_SISIDReuse_03_ConfirmDetails::02_StubCall'
   ],
   useridentity: [
     'B03_SIS_01_PersistVCStubCall',
